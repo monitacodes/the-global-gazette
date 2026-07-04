@@ -7,9 +7,7 @@ newsprint, black ink only, a blackletter masthead, and stark grayscale
 photos. Headlines are live from the free [newsdata.io](https://newsdata.io/)
 API.
 
-Built with React 19, Vite, react-router and react-bootstrap. Patterned on
-`react-project-news-app` via `/clone-app-from-spec`; the full feature
-contract is in [`app-spec.yaml`](./app-spec.yaml).
+Built with React 19, Vite, react-router and react-bootstrap.
 
 ## Run it
 
