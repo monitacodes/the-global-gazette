@@ -1,0 +1,181 @@
+/* ─────────────────────────────────────────────────────────────
+   The Global Gazette — 1940s broadsheet theme.
+   One stylesheet restyles Bootstrap into a wartime-era newspaper:
+   yellowed rationed newsprint, strictly black ink (no color — papers
+   of the era printed none), a blackletter masthead, heavy rules,
+   square corners, and stark high-contrast photographs.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --paper: #ece0bf;        /* yellowed 1940s newsprint */
+  --paper-light: #f4ebd5;  /* slightly brighter paper for cards */
+  --ink: #17140f;          /* dense black printing ink */
+  --ink-soft: #4f4636;     /* faded ink for secondary text */
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Blackletter for the masthead, like the great dailies of the era.
+   Falls back to bold serif where no blackletter font is installed. */
+.blackletter {
+  font-family: 'Old English Text MT', 'UnifrakturCotta', 'Cloister Black',
+    Georgia, 'Times New Roman', serif;
+}
+
+/* ── Navbar as a newspaper rule bar ── */
+.gazette-navbar {
+  background-color: var(--paper) !important;
+  border-bottom: 3px double var(--ink);
+}
+
+.gazette-navbar .navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.gazette-navbar .nav-link {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+.gazette-navbar .nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Front-page masthead ── */
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.masthead-title {
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: bold;
+  margin: 0.25rem 0 0;
+}
+
+.masthead-motto {
+  font-variant: small-caps;
+  letter-spacing: 3px;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+/* A thick-over-thin double rule, the classic newspaper divider. */
+.masthead-rule {
+  border: none;
+  border-top: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height: 7px;
+  opacity: 1;
+  margin: 0.5rem 0 1rem;
+}
+
+/* ── Section headers (TECHNOLOGY, SPORTS, BUSINESS) ── */
+.section-header {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--ink);
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.35rem 0;
+  margin-top: 2rem;
+}
+
+/* Horizontal shelf of cards on the front page. */
+.article-shelf {
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+/* ── Article cards as clippings ── */
+.card {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background-color: var(--paper-light);
+}
+
+.card-img-top {
+  border-radius: 0;
+  border-bottom: 1px solid var(--ink);
+  /* Stark black-and-white with punchy contrast = 1940s press photo. */
+  filter: grayscale(100%) contrast(1.2) brightness(0.98);
+  object-fit: cover;
+}
+
+.card-title {
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.card-footer {
+  background-color: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-radius: 0 !important;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* ── Ink buttons and press tags ── */
+.btn-ink {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: inherit;
+}
+
+/* No color in a 1940s pressroom — hover inverts to paper-on-ink instead. */
+.btn-ink:hover {
+  background-color: var(--paper-light);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.press-tag {
+  background-color: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  letter-spacing: 1px;
+  font-weight: normal;
+  margin-right: 0.25rem;
+}
+
+/* ── Form controls in the same square, inky style ── */
+.form-control,
+.form-select {
+  background-color: var(--paper-light);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--paper-light);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink-soft);
+  color: var(--ink);
+}

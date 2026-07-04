@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f3ecd9"/>
+  <rect x="12" y="12" width="576" height="376" fill="none" stroke="#1d1a15" stroke-width="3"/>
+  <rect x="22" y="22" width="556" height="356" fill="none" stroke="#1d1a15" stroke-width="1"/>
+  <text x="300" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" fill="#1d1a15" text-anchor="middle" letter-spacing="2">THE GLOBAL GAZETTE</text>
+  <line x1="150" y1="210" x2="450" y2="210" stroke="#1d1a15" stroke-width="2"/>
+  <text x="300" y="250" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-style="italic" fill="#57503f" text-anchor="middle">Photograph not available</text>
+</svg>
