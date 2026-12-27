@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { InputGroup, Form, Row, Button } from 'react-bootstrap'
 import { CiSearch } from 'react-icons/ci'
 import Article from '../components/Article'
+import { sampleLatest } from '../data/sampleArticles'
 
 const API_KEY = import.meta.env.VITE_NEWS_API_KEY
 
@@ -15,6 +16,11 @@ function LatestNews() {
   // search text) and stores the results. "|| []" keeps the grid empty
   // instead of crashing when the API key is missing or a request fails.
   async function fetchLatestNews() {
+    if (!API_KEY) {
+      const q = query.trim().toLowerCase()
+      setArticles(q ? sampleLatest.filter(a => (a.title+' '+a.description).toLowerCase().includes(q)) : sampleLatest)
+      return
+    }
     try {
       let extraParams = ''
       if (country) {
@@ -26,9 +32,10 @@ function LatestNews() {
       const API_URL = `https://newsdata.io/api/1/latest?apikey=${API_KEY}&size=9&language=en${extraParams}`
       const response = await fetch(API_URL)
       const jsonResponse = await response.json()
-      setArticles(jsonResponse.results || [])
+      setArticles(jsonResponse.results?.length ? jsonResponse.results : sampleLatest)
     } catch (error) {
       console.log(error)
+      setArticles(sampleLatest)
     }
   }
 
@@ -82,6 +89,7 @@ function LatestNews() {
           <option value='au'>Australia</option>
         </Form.Select>
       </div>
+      {!API_KEY && <p><em>Sample edition shown. Add a newsdata.io key for live headlines; search filters the samples.</em></p>}
       <Row>
         {articles.map(article => (
           <Article article={article} key={article.article_id} />

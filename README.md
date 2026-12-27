@@ -1,5 +1,7 @@
 # The Global Gazette
 
+**Live demo:** https://monitacodes.github.io/the-global-gazette/ (sample edition when no API key)
+
 *All the world's news, plainly told.*
 
 A global news app styled like a 1940s broadsheet newspaper — yellowed

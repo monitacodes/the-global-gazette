@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 import Article from '../components/Article'
+import { sampleByCategory } from '../data/sampleArticles'
 
 const API_KEY = import.meta.env.VITE_NEWS_API_KEY
 
@@ -43,13 +44,15 @@ function FrontPage() {
   // that section's state setter. "|| []" keeps the page calm (just empty
   // shelves) when the API key is missing or the request fails.
   async function fetchSectionArticles(category, stateHandler) {
+    if (!API_KEY) { stateHandler(sampleByCategory[category] || []); return }
     try {
       const API_URL = `https://newsdata.io/api/1/latest?apikey=${API_KEY}&size=9&language=en&category=${category}`
       const response = await fetch(API_URL)
       const jsonResponse = await response.json()
-      stateHandler(jsonResponse.results || [])
+      stateHandler(jsonResponse.results?.length ? jsonResponse.results : sampleByCategory[category] || [])
     } catch (error) {
       console.log(error)
+      stateHandler(sampleByCategory[category] || [])
     }
   }
 
@@ -74,6 +77,7 @@ function FrontPage() {
           Read the latest news
         </Link>
         <hr className='masthead-rule' />
+        {!API_KEY && <p className='text-center'><em>Sample edition shown. Add a newsdata.io key for live headlines.</em></p>}
       </header>
       <div>
         <Section title='Technology' articles={technologyArticles} />

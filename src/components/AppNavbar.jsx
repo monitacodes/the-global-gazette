@@ -16,7 +16,7 @@ function AppNavbar() {
         <Navbar.Brand as={NavLink} to='/' className='blackletter'>
           <img
             alt='The Global Gazette logo'
-            src='/logo.svg'
+            src={import.meta.env.BASE_URL + 'logo.svg'}
             width='30'
             height='30'
             className='d-inline-block align-top'
